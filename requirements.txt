@@ -1,0 +1,4 @@
+numpy>=1.24
+Pillow>=10
+reedsolo==1.7.0
+cryptography>=41

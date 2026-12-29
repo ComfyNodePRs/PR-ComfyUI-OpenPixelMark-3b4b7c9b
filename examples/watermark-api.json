@@ -1,0 +1,22 @@
+{
+  "1": {
+    "class_type": "EmptyImage",
+    "inputs": {"width": 512, "height": 512, "batch_size": 1, "color": 4676541}
+  },
+  "2": {
+    "class_type": "OPMPixelWatermark",
+    "inputs": {
+      "images": ["1", 0],
+      "provider": "Independent",
+      "system": "ComfyUI",
+      "version": "unspecified",
+      "model_id": "unspecified",
+      "action": "created",
+      "assistive": false
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {"images": ["2", 0], "filename_prefix": "OpenPixelMark/Watermark"}
+  }
+}

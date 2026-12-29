@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv*/
+.pytest_cache/
+.ruff_cache/
+.opm/
+*.log
+*.key
+*.pem
+.env*
+session.json
+.DS_Store
