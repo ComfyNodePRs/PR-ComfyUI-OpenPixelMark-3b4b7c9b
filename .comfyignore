@@ -1,0 +1,20 @@
+# Manager releases use the reviewed codec bundled with each version.
+/*
+!/__init__.py
+!/opm_client.py
+!/opm_nodes.py
+!/opm_codec.py
+!/pyproject.toml
+!/requirements.txt
+!/LICENSE
+!/README.md
+!/CHANGELOG.md
+!/codec/
+!/examples/
+__pycache__/
+*.py[cod]
+.env*
+.DS_Store
+*.key
+*.pem
+session.json

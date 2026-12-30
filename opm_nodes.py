@@ -2,6 +2,7 @@
 
 import io
 import json
+import logging
 from pathlib import Path
 
 import folder_paths
@@ -76,7 +77,39 @@ class OPMPixelWatermark(_ImageOperation):
     FUNCTION = "watermark_images"
     RETURN_TYPES = ("IMAGE",)
     RETURN_NAMES = ("images",)
-    DESCRIPTION = "Embed BP1 in the pixels locally. Connect directly to Save Image. No upload or creator signature."
+    DESCRIPTION = "Add an invisible BP1 image watermark locally before Save Image. No upload or creator signature."
+    SEARCH_ALIASES = ["invisible watermark", "image provenance", "digital watermark", "BP1"]
+
+    @classmethod
+    def watermark_vae_decode(cls, images, *, action="created"):
+        """Local-only integration for the optional ComfyUI VAE Decode hook."""
+        from .opm_codec import load_codec
+
+        if (images.ndim != 4 or not images.shape[0] or images.shape[-1] not in (3, 4)
+                or images.dtype != torch.float32 or min(images.shape[1:3]) < 320
+                or images.shape[1] * images.shape[2] > 8_000_000):
+            logging.warning("OpenPixelMark skipped unsupported VAE output. Use the final watermark node on RGB images.")
+            return images
+        if action not in ("created", "altered"):
+            raise ValueError("Choose created or altered for the VAE disclosure.")
+        try:
+            from comfyui_version import __version__ as version
+        except ImportError:
+            version = "unspecified"
+        payload, watermark = load_codec()
+        output = None
+        for i, pixels in enumerate(_pixels(images, None)):
+            if watermark.extract(pixels, search_crop=False) is not None:
+                continue
+            record = payload.new_record("Independent", "ComfyUI", version, "unspecified", action)
+            marked = watermark.embed(pixels, record)
+            if output is None:
+                output = images.clone()
+            # Leave unchanged channels, alpha and sub-byte precision intact.
+            mask = torch.from_numpy(marked != pixels).to(images.device)
+            values = torch.from_numpy(marked).float().div_(255.0).to(images.device)
+            output[i].copy_(torch.where(mask, values, images[i]))
+        return images if output is None else output
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -96,6 +129,7 @@ class OPMPixelWatermark(_ImageOperation):
 
 class OPMCreateSignature(_ImageOperation):
     FUNCTION = "sign_images"
+    SEARCH_ALIASES = ["sign PNG", "creator signature", "provenance", "watermark"]
     RETURN_TYPES = ("OPM_FINAL_PNG",)
     RETURN_NAMES = ("final_png",)
     DESCRIPTION = (
@@ -165,6 +199,7 @@ def _write_new(folder, stem, counter, png):
 class OPMSaveSignedImage:
     CATEGORY = _CATEGORY
     FUNCTION = "save_images"
+    SEARCH_ALIASES = ["save signed PNG", "save image", "signature"]
     RETURN_TYPES = ()
     OUTPUT_NODE = True
     DESCRIPTION = "Save each final OpenPixelMark PNG byte-for-byte. Re-encoding can invalidate a creator signature."

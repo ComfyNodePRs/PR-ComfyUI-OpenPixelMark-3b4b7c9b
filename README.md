@@ -1,8 +1,12 @@
-# OpenPixelMark for ComfyUI
+# OpenPixelMark for ComfyUI · Image watermarking and PNG signing
 
-Add a public BP1 watermark to image pixels locally. Optionally sign the final PNG with a creator account so someone checking that exact file can see your `@handle`. Watermarking works offline after installation. Signing is off by default.
+![OpenPixelMark image watermarking for ComfyUI with optional PNG signing and the Krea 2 Turbo lighthouse sample](https://raw.githubusercontent.com/artokun/ComfyUI-OpenPixelMark/main/assets/banner.png)
 
-[Install](#install) · [Set up signing](#optional-creator-signing) · [Verify a file](#verify-a-file) · [Example workflows](#example-workflows)
+Add an invisible watermark before **Save Image**. Store the model, creation or edit status, content ID and time in the image pixels. Anyone can [check the saved image](https://openpixelmark.com/?view=human) for this public BP1 record, even when PNG metadata is off.
+
+Watermarking runs locally without an account or API key. Optional **creator signing** ties the exact PNG to a public `@handle`. Signing and uploads are off by default. The watermark alone is unsigned.
+
+[Install with Manager](https://registry.comfy.org/nodes/comfyui-openpixelmark) · [Example workflows](#example-workflows) · [Set up signing](#optional-creator-signing) · [Verify a file](#verify-a-file)
 
 ## Choose a workflow
 
@@ -27,13 +31,11 @@ Enable at least one of `watermark` or `sign`. Signing requires upload permission
 
 ## Install
 
+In **ComfyUI Manager**, search for **OpenPixelMark** by **artokun**. Install **OpenPixelMark – Image Watermark & PNG Signing**, restart ComfyUI and search the node menu for `watermark`. The registry package includes the tested BP1 codec. You can also install by ID with `comfy node install comfyui-openpixelmark`.
+
+### Git installation
+
 Use the Python environment that runs ComfyUI. Review the custom node and [codec source](https://github.com/artokun/openpixelmark) before installing. Both run code on your computer.
-
-### ComfyUI Manager
-
-If your [Manager](https://docs.comfy.org/installation/install_custom_node) offers **Install via Git URL**, enter `https://github.com/artokun/ComfyUI-OpenPixelMark.git`. Look for `OpenPixelMark … ready` in the installation log and restart ComfyUI. If Manager installed the folder but skipped the installer, run the two Python commands below inside that folder. If Git URL installation is unavailable, use the manual steps.
-
-### Manual installation
 
 From the ComfyUI directory with its Python environment active, run
 
@@ -57,7 +59,9 @@ Restart ComfyUI after installation. Run the remaining commands from the node dir
 
 ### Codec versions and updates
 
-`python install.py` resolves the current `main` commit of [artokun/openpixelmark](https://github.com/artokun/openpixelmark), downloads the required files into `.opm/<commit>` and checks both native libraries against the archive's SHA-256 manifest. These checks detect mismatched binaries. The manifest comes from the same source as the binaries, so trust in the publisher is still required.
+Update the registry version through Manager. It ships the [reviewed BP1 snapshot](https://github.com/artokun/openpixelmark/tree/6f424774f848566d80f2dbdb61fc4ca0a09f6801), its source and native checksums. It runs without an extra installer or a download at execution time. Do not install both the Git and Manager copies.
+
+**Git checkout only.** `python install.py` resolves the current `main` commit of [artokun/openpixelmark](https://github.com/artokun/openpixelmark), downloads the required files into `.opm/<commit>` and checks both native libraries against the archive's SHA-256 manifest. These checks detect mismatched binaries. The manifest comes from the same source as the binaries, so trust in the publisher is still required.
 
 The installer switches `.opm/current` only after a local embed and readback succeeds. Graph execution never checks for updates. To update, rerun `python install.py` and restart ComfyUI. To pin or return to a reviewed release, use the full 40-character commit ID. This example selects the revision used for the example workflows.
 
@@ -90,6 +94,12 @@ Each marked image gets a new random UUID (`uid`) and UTC marking time (`timestam
 - The nodes clip to the display range and convert to 8-bit channels. The watermark changes RGB and preserves the resulting alpha values. The final PNG path allows **12 MiB per file**, including any metadata and the 96-byte creator proof.
 - The codec samples image texture to choose the strength of a repeated pattern across 8×8 blocks. It checks that the marked pixels immediately yield the same record. Fine texture can still be visible. Cropping, resizing, lossy compression, VAE processing or later edits can defeat recovery.
 - These nodes handle still images independently. A batch of frames gets separate IDs. For a shared video payload, see the [standalone codec](https://github.com/artokun/openpixelmark#video-frames).
+
+## VAE Decode and existing watermarks
+
+The three nodes work with stock ComfyUI. The [proposed VAE Decode integration](https://github.com/Comfy-Org/ComfyUI/pull/18739) is separate. On a compatible build with this package installed, supported stills get a local BP1 record by default. The proposed decoder uses `Independent`, `ComfyUI`, the installed version and an unspecified model. Choose `altered` for edits. These are declarations. The nodes do not classify images.
+
+To supply custom model or provider labels, switch off `embed_provenance` on the earlier VAE Decode and use **Watermark Image** or **Watermark and Sign** after the last edit. An existing readable BP1 record with matching labels is preserved, including its ID and time. An unspecified version or model accepts the existing value. Conflicting labels stop the explicit watermark nodes. For signature only, turn off `watermark`. Detection can miss prior disclosures, especially after edits. Check the final file before sharing.
 
 ## Optional creator signing
 
@@ -140,7 +150,7 @@ Look in `output/OpenPixelMark/` for `Watermark_…png` and `Final_…png`. To tr
 
 ## Tests
 
-With ComfyUI's dependencies and the codec installed, run the offline unit suite from the node directory.
+From a Git checkout with ComfyUI’s dependencies installed, run the offline unit suite from the node directory.
 
 ```sh
 python -m unittest discover -s tests -v

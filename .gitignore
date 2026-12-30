@@ -10,3 +10,6 @@ __pycache__/
 .env*
 session.json
 .DS_Store
+node.zip
+node*.zip
+.build/

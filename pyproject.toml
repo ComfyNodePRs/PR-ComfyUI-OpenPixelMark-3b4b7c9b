@@ -1,0 +1,20 @@
+[project]
+name = "comfyui-openpixelmark"
+version = "0.1.0"
+description = "Add invisible image watermarks before Save Image in ComfyUI. Embed model and provenance data locally, verify BP1 watermarks, and optionally sign PNGs with a creator account."
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["numpy>=1.24", "Pillow>=10", "reedsolo==1.7.0", "cryptography>=41"]
+
+[project.urls]
+Homepage = "https://openpixelmark.com"
+Repository = "https://github.com/artokun/ComfyUI-OpenPixelMark"
+Documentation = "https://github.com/artokun/ComfyUI-OpenPixelMark#readme"
+"Bug Tracker" = "https://github.com/artokun/ComfyUI-OpenPixelMark/issues"
+
+[tool.comfy]
+PublisherId = "artokun"
+DisplayName = "OpenPixelMark – Image Watermark & PNG Signing"
+Tags = ["watermark", "provenance", "image", "png", "signature"]
+Icon = "https://raw.githubusercontent.com/artokun/ComfyUI-OpenPixelMark/main/assets/icon.png"
+Banner = "https://raw.githubusercontent.com/artokun/ComfyUI-OpenPixelMark/main/assets/banner.png"
