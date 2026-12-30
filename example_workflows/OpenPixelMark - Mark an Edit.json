@@ -1,0 +1,227 @@
+{
+  "id": "b92733af-94ac-48ed-9b28-fcefbef7af09",
+  "revision": 0,
+  "last_node_id": 4,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [
+        74,
+        150
+      ],
+      "size": [
+        280,
+        340
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png"
+      }
+    },
+    {
+      "id": 4,
+      "type": "ImageScale",
+      "pos": [
+        410,
+        150
+      ],
+      "size": [
+        266,
+        144
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "widgets_values": [
+        "lanczos",
+        640,
+        512,
+        "center"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "width": 640,
+        "height": 512,
+        "crop": "center"
+      }
+    },
+    {
+      "id": 2,
+      "type": "OPMCreateSignature",
+      "pos": [
+        730,
+        150
+      ],
+      "size": [
+        384,
+        274
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "OPMCreateSignature",
+        "cnr_id": "comfyui-openpixelmark",
+        "ver": "0.1.2"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "final_png",
+          "type": "OPM_FINAL_PNG",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Independent",
+        "ComfyUI",
+        "unspecified",
+        "unspecified",
+        "altered",
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "widgets_values_named": {
+        "provider": "Independent",
+        "system": "ComfyUI",
+        "version": "unspecified",
+        "model_id": "unspecified",
+        "action": "altered",
+        "assistive": false,
+        "watermark": true,
+        "sign": false,
+        "allow_upload": false,
+        "include_workflow": false
+      }
+    },
+    {
+      "id": 3,
+      "type": "OPMSaveSignedImage",
+      "pos": [
+        1170,
+        150
+      ],
+      "size": [
+        340,
+        58
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "OPMSaveSignedImage",
+        "cnr_id": "comfyui-openpixelmark",
+        "ver": "0.1.2"
+      },
+      "inputs": [
+        {
+          "name": "final_png",
+          "type": "OPM_FINAL_PNG",
+          "link": 2
+        }
+      ],
+      "outputs": [],
+      "widgets_values": [
+        "OpenPixelMark/Edited"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "OpenPixelMark/Edited"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      4,
+      0,
+      2,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "OPM_FINAL_PNG"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.83,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "frontendVersion": "1.63.0"
+  },
+  "version": 0.4
+}

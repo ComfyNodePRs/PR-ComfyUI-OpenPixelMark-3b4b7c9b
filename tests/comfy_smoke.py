@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import json
+import shutil
 import sys
 import tempfile
 import time
@@ -64,6 +65,9 @@ def run(directory):
     import nodes
     import execution
 
+    # Give the Load Image example a real input without touching the user's workspace.
+    (directory / "input").mkdir(exist_ok=True)
+    shutil.copyfile(Path(nodes.__file__).parent / "input" / "example.png", directory / "input" / "example.png")
     torch.set_num_threads(2)
     assert asyncio.run(nodes.load_custom_node(str(ROOT)))
     module = nodes.NODE_CLASS_MAPPINGS["OPMCreateSignature"].__module__
@@ -79,7 +83,7 @@ def run(directory):
         for index, (example, sign) in enumerate([
             ("watermark-api", False), ("watermark-api", False),
             ("sign-and-save-api", False), ("sign-and-save-api", False),
-            ("sign-and-save-api", True),
+            ("mark-an-edit-api", False), ("sign-and-save-api", True),
         ]):
             graph = json.loads((ROOT / "api_examples" / f"{example}.json").read_text())
             settings = graph["2"]["inputs"]
@@ -96,8 +100,9 @@ def run(directory):
             else:
                 calls.assert_not_called()
             with Image.open(path) as image:
-                assert image.size == (512, 512) and image.mode == "RGB"
-                if example == "sign-and-save-api":
+                expected_size = (640, 512) if example == "mark-an-edit-api" else (512, 512)
+                assert image.size == expected_size and image.mode == "RGB"
+                if example != "watermark-api":
                     assert not image.text
                 record = watermark.extract(np.asarray(image), search_crop=False)
             assert record and record["uid"] not in ids

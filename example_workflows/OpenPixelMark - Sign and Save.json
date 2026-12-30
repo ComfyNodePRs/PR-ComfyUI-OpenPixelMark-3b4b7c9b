@@ -61,7 +61,7 @@
       "properties": {
         "Node name for S&R": "OPMCreateSignature",
         "cnr_id": "comfyui-openpixelmark",
-        "ver": "0.1.1"
+        "ver": "0.1.2"
       },
       "inputs": [
         {
@@ -121,7 +121,7 @@
       "properties": {
         "Node name for S&R": "OPMSaveSignedImage",
         "cnr_id": "comfyui-openpixelmark",
-        "ver": "0.1.1"
+        "ver": "0.1.2"
       },
       "inputs": [
         {

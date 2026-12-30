@@ -61,7 +61,7 @@
       "properties": {
         "Node name for S&R": "OPMPixelWatermark",
         "cnr_id": "comfyui-openpixelmark",
-        "ver": "0.1.1"
+        "ver": "0.1.2"
       },
       "inputs": [
         {

@@ -1,0 +1,50 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png"
+    }
+  },
+  "4": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 640,
+      "height": 512,
+      "crop": "center"
+    }
+  },
+  "2": {
+    "class_type": "OPMCreateSignature",
+    "inputs": {
+      "images": [
+        "4",
+        0
+      ],
+      "provider": "Independent",
+      "system": "ComfyUI",
+      "version": "unspecified",
+      "model_id": "unspecified",
+      "action": "altered",
+      "assistive": false,
+      "watermark": true,
+      "sign": false,
+      "allow_upload": false,
+      "include_workflow": false
+    }
+  },
+  "3": {
+    "class_type": "OPMSaveSignedImage",
+    "inputs": {
+      "final_png": [
+        "2",
+        0
+      ],
+      "filename_prefix": "OpenPixelMark/Edited"
+    }
+  }
+}
