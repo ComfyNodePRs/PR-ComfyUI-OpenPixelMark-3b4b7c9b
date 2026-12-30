@@ -31,7 +31,13 @@ Enable at least one of `watermark` or `sign`. Signing requires upload permission
 
 ## Install
 
-In **ComfyUI Manager**, search for **OpenPixelMark** by **artokun**. Install **OpenPixelMark – Image Watermark & PNG Signing**, restart ComfyUI and search the node menu for `watermark`. The registry package includes the tested BP1 codec. You can also install by ID with `comfy node install comfyui-openpixelmark`.
+In **ComfyUI Manager**, search for **OpenPixelMark** by **artokun** and select version **0.1.0**. With Comfy CLI, run this in your ComfyUI workspace.
+
+```sh
+comfy node install comfyui-openpixelmark@0.1.0
+```
+
+Restart ComfyUI and search the node menu for `watermark`. The versioned package bundles the tested BP1 codec. An unversioned install can select **nightly**, which runs the Git installer. If Manager only lists nightly, you can also extract the [0.1.0 ZIP](https://github.com/artokun/ComfyUI-OpenPixelMark/releases/download/v0.1.0/comfyui-openpixelmark-0.1.0.zip) into `ComfyUI/custom_nodes/comfyui-openpixelmark`, install its `requirements.txt` in ComfyUI’s Python environment and restart.
 
 ### Git installation
 
@@ -97,7 +103,7 @@ Each marked image gets a new random UUID (`uid`) and UTC marking time (`timestam
 
 ## VAE Decode and existing watermarks
 
-The three nodes work with stock ComfyUI. The [proposed VAE Decode integration](https://github.com/Comfy-Org/ComfyUI/pull/18739) is separate. On a compatible build with this package installed, supported stills get a local BP1 record by default. The proposed decoder uses `Independent`, `ComfyUI`, the installed version and an unspecified model. Choose `altered` for edits. These are declarations. The nodes do not classify images.
+The three nodes work with stock ComfyUI. The [proposed VAE Decode integration](https://github.com/Comfy-Org/ComfyUI/pull/18739) is separate. On a compatible build with this package installed, supported stills get a local BP1 record by default. The proposed decoder uses `Independent`, `ComfyUI`, the installed version and an unspecified model. Choose `altered` when adding a new record to an edit. The decoder preserves any readable BP1 record, even if its action differs. Cached results can reuse an earlier ID and time. These are declarations. The nodes do not classify images.
 
 To supply custom model or provider labels, switch off `embed_provenance` on the earlier VAE Decode and use **Watermark Image** or **Watermark and Sign** after the last edit. An existing readable BP1 record with matching labels is preserved, including its ID and time. An unspecified version or model accepts the existing value. Conflicting labels stop the explicit watermark nodes. For signature only, turn off `watermark`. Detection can miss prior disclosures, especially after edits. Check the final file before sharing.
 
