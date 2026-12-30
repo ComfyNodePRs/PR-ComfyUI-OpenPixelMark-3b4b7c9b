@@ -45,7 +45,7 @@ In **ComfyUI Manager**, search for **OpenPixelMark** by **artokun** and select v
 comfy node install comfyui-openpixelmark@0.1.2
 ```
 
-Restart ComfyUI and search the node menu for `watermark`. The versioned package bundles the tested BP1 codec. An unversioned install can select **nightly**, which runs the Git installer. If Manager only lists nightly, you can also extract the [0.1.2 ZIP](https://github.com/artokun/ComfyUI-OpenPixelMark/releases/download/v0.1.2/comfyui-openpixelmark-0.1.2.zip) into `ComfyUI/custom_nodes/comfyui-openpixelmark`, install its `requirements.txt` in ComfyUI’s Python environment and restart.
+Restart ComfyUI and search the node menu for `watermark`. The versioned package bundles the tested BP1 codec. An unversioned install can select **nightly**, which runs the Git installer. If Manager doesn’t list 0.1.2, extract the [0.1.2 ZIP](https://github.com/artokun/ComfyUI-OpenPixelMark/releases/download/v0.1.2/comfyui-openpixelmark-0.1.2.zip) into `ComfyUI/custom_nodes/comfyui-openpixelmark`, install its `requirements.txt` in ComfyUI’s Python environment and restart.
 
 ### Git installation
 
@@ -163,6 +163,8 @@ Search **Templates** for **OpenPixelMark** or drag a [visual workflow](example_w
 | Watermark Image | Sends a blue square through the stock Save Image node. | [Watermark](api_examples/watermark-api.json) |
 | Sign and Save | Sends a blue square through the final PNG saver with optional signing. | [Final PNG](api_examples/sign-and-save-api.json) |
 | Mark an Edit | Loads ComfyUI’s `example.png`, center-crops and resizes it to 640×512, and saves a final PNG marked `altered`. | [Edited PNG](api_examples/mark-an-edit-api.json) |
+
+The **Mark an Edit** template sets `altered` manually to demonstrate the wiring. California lists simple crops and resizes as minor modifications in [§ 22757.1(l)](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?chapter=25.&division=8.&lawCode=BPC). This example alone does not demonstrate a GenAI edit that requires disclosure.
 
 For your own work, select an image in **Load Image** or replace **Empty Image** with the last image in your workflow. Update the model and action labels before sharing. If `example.png` is missing from your ComfyUI input folder, choose another unmarked image.
 
