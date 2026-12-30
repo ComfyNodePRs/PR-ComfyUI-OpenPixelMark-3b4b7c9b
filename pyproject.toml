@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-openpixelmark"
-version = "0.1.0"
+version = "0.1.1"
 description = "Add invisible image watermarks before Save Image in ComfyUI. Embed model and provenance data locally, verify BP1 watermarks, and optionally sign PNGs with a creator account."
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

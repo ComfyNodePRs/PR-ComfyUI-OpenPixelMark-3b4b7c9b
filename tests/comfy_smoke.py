@@ -81,7 +81,7 @@ def run(directory):
             ("sign-and-save-api", False), ("sign-and-save-api", False),
             ("sign-and-save-api", True),
         ]):
-            graph = json.loads((ROOT / "examples" / f"{example}.json").read_text())
+            graph = json.loads((ROOT / "api_examples" / f"{example}.json").read_text())
             settings = graph["2"]["inputs"]
             if sign:
                 settings.update(sign=True, allow_upload=True)

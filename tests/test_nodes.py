@@ -81,7 +81,7 @@ class TestNodes(unittest.TestCase):
 
     def test_defaults_and_examples(self):
         for file in ("sign-and-save-api.json", "watermark-api.json"):
-            graph = json.loads((ROOT / "examples" / file).read_text())
+            graph = json.loads((ROOT / "api_examples" / file).read_text())
             self.assertEqual(graph["1"]["class_type"], "EmptyImage")
             node = self.nodes.NODE_CLASS_MAPPINGS[graph["2"]["class_type"]]
             self.assertTrue(math.isnan(node.IS_CHANGED()))

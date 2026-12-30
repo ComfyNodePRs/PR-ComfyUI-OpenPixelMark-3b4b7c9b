@@ -31,13 +31,13 @@ Enable at least one of `watermark` or `sign`. Signing requires upload permission
 
 ## Install
 
-In **ComfyUI Manager**, search for **OpenPixelMark** by **artokun** and select version **0.1.0**. With Comfy CLI, run this in your ComfyUI workspace.
+In **ComfyUI Manager**, search for **OpenPixelMark** by **artokun** and select version **0.1.1**. With Comfy CLI, run this in your ComfyUI workspace.
 
 ```sh
-comfy node install comfyui-openpixelmark@0.1.0
+comfy node install comfyui-openpixelmark@0.1.1
 ```
 
-Restart ComfyUI and search the node menu for `watermark`. The versioned package bundles the tested BP1 codec. An unversioned install can select **nightly**, which runs the Git installer. If Manager only lists nightly, you can also extract the [0.1.0 ZIP](https://github.com/artokun/ComfyUI-OpenPixelMark/releases/download/v0.1.0/comfyui-openpixelmark-0.1.0.zip) into `ComfyUI/custom_nodes/comfyui-openpixelmark`, install its `requirements.txt` in ComfyUI’s Python environment and restart.
+Restart ComfyUI and search the node menu for `watermark`. The versioned package bundles the tested BP1 codec. An unversioned install can select **nightly**, which runs the Git installer. If Manager only lists nightly, you can also extract the [0.1.1 ZIP](https://github.com/artokun/ComfyUI-OpenPixelMark/releases/download/v0.1.1/comfyui-openpixelmark-0.1.1.zip) into `ComfyUI/custom_nodes/comfyui-openpixelmark`, install its `requirements.txt` in ComfyUI’s Python environment and restart.
 
 ### Git installation
 
@@ -134,7 +134,13 @@ A verified signature does not prove authorship, ownership or the accuracy of a l
 
 ## Example workflows
 
-[Watermark and save](examples/watermark-api.json) and [Final PNG with optional signing](examples/sign-and-save-api.json) are ComfyUI API prompts. Both use a 512×512 `EmptyImage`, require no model and keep uploads off. With your local ComfyUI running, execute this Python snippet in the node directory to queue both examples.
+In ComfyUI’s **Templates** browser, search for **OpenPixelMark**. Open **Watermark Image** for the standard saver or **Sign and Save** for a final PNG with optional signing. You can also drag either [visual workflow](example_workflows) onto the canvas.
+
+Run the included blue square first. To use your own output, replace the **Empty Image** connection with the last image in your workflow. Update the model and action before sharing. Signing and uploads start off in both examples.
+
+### Queue the examples through the API
+
+[Watermark and save](api_examples/watermark-api.json) and [Final PNG with optional signing](api_examples/sign-and-save-api.json) are ComfyUI API prompts. Both use a 512×512 `EmptyImage`, require no model and keep uploads off. With your local ComfyUI running, execute this Python snippet in the node directory to queue both examples.
 
 ```python
 import json
@@ -142,9 +148,9 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 for filename in ("watermark-api.json", "sign-and-save-api.json"):
-    graph = json.loads((Path("examples") / filename).read_text(encoding="utf-8"))
+    graph = json.loads((Path("api_examples") / filename).read_text(encoding="utf-8"))
     request = Request(
-        "http://127.0.0.1:8188/prompt",
+        "http://127.0.0.1:8188/api/prompt",
         data=json.dumps({"prompt": graph}).encode(),
         headers={"Content-Type": "application/json"},
     )

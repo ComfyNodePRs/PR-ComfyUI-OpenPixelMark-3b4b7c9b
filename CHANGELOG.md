@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.1.1
+
+- Add two visual workflows and matching thumbnails to the ComfyUI template browser.
+- Move API prompts to `api_examples/` so Manager no longer lists them as canvas workflows. The node code, codec and signing defaults are unchanged.
+
 ## 0.1.0
 
 - Add local BP1 image watermarking before Save Image, with configurable public provenance fields.

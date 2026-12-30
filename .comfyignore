@@ -10,7 +10,8 @@
 !/README.md
 !/CHANGELOG.md
 !/codec/
-!/examples/
+!/api_examples/
+!/example_workflows/
 __pycache__/
 *.py[cod]
 .env*
