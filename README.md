@@ -73,7 +73,7 @@ Restart ComfyUI after installation. Run the remaining commands from the node dir
 
 ### Codec versions and updates
 
-**Manager.** Update through Manager. Version 0.1.2 includes the [reviewed BP1 SDK](https://github.com/artokun/openpixelmark/tree/679b02675537ea52770cad56bafb4568cf41a21a), its Blood source and native checksums. Packet encoding, image embedding and immediate readback run in Blood on supported platforms. ComfyUI still handles image tensors and PNG output. No extra installer or execution-time download is required. Install only one copy of the node.
+**Manager.** Update through Manager. Version 0.1.2 includes the [reviewed BP1 SDK](https://github.com/artokun/openpixelmark/tree/10d19b0498b634c327058021fb3ab7996241367c), its Blood source and native checksums. Packet encoding, image embedding and immediate readback run in Blood on supported platforms. ComfyUI still handles image tensors and PNG output. No extra installer or execution-time download is required. Install only one copy of the node.
 
 **Git checkout.** On a fresh install, `python install.py` checks the current `main` revision of [artokun/openpixelmark](https://github.com/artokun/openpixelmark). It uses the bundled SDK when that revision predates the new Blood interface. Downloads go into `.opm/<commit>`. Both libraries must match the SHA-256 manifest, and the selected codec must pass packet and image round trips before activation. The manifest comes from the same archive as the libraries, so trust in the publisher is still required. Graph execution never checks for updates.
 
@@ -86,10 +86,10 @@ python install.py --latest
 To pin a specific release, use its full 40-character commit ID. This example uses the bundled SDK and works offline. Rerunning `python install.py` respects pins. Automatic selections expire when the node ships a different bundled SDK. Restart ComfyUI after any change.
 
 ```sh
-python install.py --revision 679b02675537ea52770cad56bafb4568cf41a21a
+python install.py --revision 10d19b0498b634c327058021fb3ab7996241367c
 ```
 
-The [Blood libraries](https://github.com/artokun/openpixelmark/blob/679b02675537ea52770cad56bafb4568cf41a21a/BUILD.md) support Windows x64 with the Visual C++ runtime and Apple Silicon on macOS 15+. Other targets, including Linux, use the NumPy implementation. A missing, corrupt or unloadable library on a listed target stops installation.
+The [Blood libraries](https://github.com/artokun/openpixelmark/blob/10d19b0498b634c327058021fb3ab7996241367c/BUILD.md) support Windows x64 with the Visual C++ runtime and Apple Silicon on macOS 15+. Other targets, including Linux, use the NumPy implementation. A missing, corrupt or unloadable library on a listed target stops installation.
 
 ## What the watermark records
 
